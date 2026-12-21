@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fb">
+<title>智档 · 安装包下载</title>
+<style>
+  :root{--bg:#f5f6fb;--card:#fff;--ink:#20242e;--sub:#7c8296;--line:#e6e8f0;--brand:#5b57e8}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+    padding:calc(22px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+  .wrap{max-width:520px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:.5px}
+  .sub{color:var(--sub);font-size:13px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;
+    box-shadow:0 1px 2px rgba(23,27,40,.04),0 8px 20px -16px rgba(23,27,40,.22)}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}
+  .row + .row{border-top:1px dashed var(--line)}
+  .row b{font-weight:600}
+  .row span{color:var(--sub)}
+  .hash{font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#4c5163;
+    word-break:break-all;background:#f4f5fa;border-radius:10px;padding:10px;margin-top:8px}
+  a.btn{display:block;text-align:center;background:var(--brand);color:#fff;text-decoration:none;
+    font-size:16.5px;font-weight:600;padding:15px;border-radius:14px;letter-spacing:.5px}
+  a.btn:active{background:#4b47d6}
+  .tip{color:var(--sub);font-size:12.5px;text-align:center;margin:10px 0 0}
+  h2{font-size:15px;margin:0 0 8px}
+  ol{margin:0;padding-left:20px;font-size:14px}
+  ol li{margin-bottom:8px}
+  code{background:#f2f3f9;border-radius:5px;padding:1px 5px;font-size:12.5px}
+  .note{background:#fff8ec;border:1px solid #ffe2b8;color:#8a5a12;border-radius:12px;padding:12px 14px;font-size:13px}
+  .note b{color:#7a4d0a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>智档 · 安装包</h1>
+  <p class="sub">Android 直装版 · 下载后在手机里点开安装</p>
+
+  <div class="card">
+    <div class="row"><span>应用名称</span><b>智档（个人经历档案）</b></div>
+    <div class="row"><span>版本</span><b>1.5.3</b></div>
+    <div class="row"><span>文件大小</span><b>186,919 字节（约 183 KB）</b></div>
+    <div class="row"><span>构建号</span><b>versionCode 11（2026-12-21 09:42 打包）</b></div>
+    <div class="row"><span>适用系统</span><b>Android 7.0 及以上</b></div>
+    <div class="row"><span>包名</span><b>com.zhidang.app</b></div>
+    <div class="hash">SHA-256：e7a0ba35450d905486b04512f6913f0a1ead3b1ca67903afc141fbca68c75d15</div>
+  </div>
+
+  <div class="card">
+    <h2>这一版改了什么</h2>
+    <ol>
+      <li><b>提醒真的会弹了</b>：到期当天、提前 1 天、提前 3 天各发一条系统通知，时间默认上午 <b>09:00</b>（手机本地时间，可在设置里改）。标题用这条记录的名字，正文写「今天到期」/「还有 1 天」/「还有 3 天」加日期。</li>
+      <li><b>点通知直接进详情</b>：点通知就打开智档并定位到那条记录，能直接改日期或划掉完成。</li>
+      <li><b>设置里能关</b>：设置 → 提醒，有总开关、提醒时间、提前 1 天 / 提前 3 天两个勾选。关掉总开关，已经排好的提醒会立刻取消。</li>
+      <li><b>不会乱响</b>：只提醒「待开始 / 进行中」且写了日期的条目；已完成、已归档、已放弃、已删除的都不再提醒。</li>
+      <li>首次打开会问一次通知权限；拒绝之后不会反复弹，想开的时候在设置里点「去允许」。</li>
+    </ol>
+  </div>
+
+  <a class="btn" href="zhidang-1.5.3-vc11.apk" download="zhidang-1.5.3-vc11.apk">下载安装包（1.5.3 · 构建 11）</a>
+  <p class="tip">如按钮没反应，长按按钮选「在新标签页打开」</p>
+
+  <div class="card">
+    <h2>装好后这样点开</h2>
+    <ol>
+      <li>点上面的下载按钮，等通知栏或浏览器提示「下载完成」。</li>
+      <li>打开手机自带的 <b>文件管理</b> → 进入 <b>下载</b>（有的机型叫「Download」）文件夹。</li>
+      <li>找到 <code>zhidang-1.5.3-vc11.apk</code>，点它 → 选「安装」。</li>
+      <li>装完可以在桌面看到「智档」图标，打开即可用；数据都在，不会因为覆盖安装丢。</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <b>收不到提醒？（vivo 必看）</b><br>
+    智档的提醒靠系统闹钟触发，被后台限制就容易被拦掉。请放行两处：<br>
+    1. 设置 → 应用与权限 → 权限管理 → <b>自启动</b> → 智档 → 允许；<br>
+    2. 设置 → 电池 → <b>后台耗电管理</b>（有的机型叫「高耗电白名单」）→ 智档 → 允许后台运行。<br>
+    应用被从后台划掉、或系统开着「省电模式」时可能不弹，这是系统行为。还有：Android 13 起要单独允许通知，设置 → 应用与权限 → 权限管理 → 智档 → 通知 → 允许。
+  </div>
+
+  <div class="note">
+    <b>vivo 提示「未知来源」或不让装？</b><br>
+    设置 → 应用与权限 → 权限管理 → <b>安装未知应用</b>（部分机型叫「特殊应用权限」）→ 选中你下载用的浏览器 → 打开「允许安装应用」。<br>
+    若还提示风险，点「继续安装 / 仍然安装」即可，这是自己签名的安装包。
+  </div>
+  <p class="tip" style="margin-top:18px">
+    备用地址：若上面按钮点不动，可直接下载
+    <a href="zhidang-1.5.3-vc11.apk" download>zhidang-1.5.3-vc11.apk</a>
+  </p>
+</div>
+</body>
+</html>
