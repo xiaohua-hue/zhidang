@@ -1,0 +1,18 @@
+{
+  "latestVersionCode": 16,
+  "versionCode": 16,
+  "versionName": "v1.5.8",
+  "releasedAt": "2026-12-22",
+  "size": 194555,
+  "sha256": "9f071aba37f4ffeb904ab6cc2785a7cf1b2c4e496b814c44cb64b6fb7b5f059a",
+  "downloadUrl": "https://xiaohua-hue.github.io/zhidang/zhidang-latest.apk",
+  "pageUrl": "https://xiaohua-hue.github.io/zhidang/download.html",
+  "changelog": [
+    "启动提示改成 3 条要点，完整说明只在 设置 → 功能介绍 里看",
+    "新增自动更新提示：打开时静默读一次 version.json，有新版弹窗提醒，带「去下载」「以后再说」「不再提示此版本」",
+    "新增 设置 → 更新记录：按版本列改动，也能手动点「检查更新」",
+    "回望页：月份行可以点开，看这个月的记录列表，每条都能点开看正文、时间、标签；统计行下新增「看这一年的全部记录」",
+    "简历：每条经历都能点开看完整内容；每句可单独复制，仍保留复制全部",
+    "简历句子改为按经历正文提炼（做了什么、用了什么方法、有什么结果），正文为空才用标题兜底"
+  ]
+}
