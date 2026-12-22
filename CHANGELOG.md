@@ -1,5 +1,20 @@
 # 更新记录
 
+## v1.6.0（versionCode 18）· 2026-12-22
+
+- **修好「到点不弹」的真实原因**：1.5.9 里发通知前会先查权限，但**查不到就直接 return，只写一行日志**——通知权限没拿到、或通知类别被关掉时，闹钟照样响、通知被系统丢掉，用户侧就是「什么都没发生」，也看不到任何提示。现在每一步的结果都写进 `zd_reminder` 的 `plan` 与 `missed`，由 `NotifyBridge.status()` 读给设置页显示，失败不再沉默。
+- **启动主动申请通知权限**：`MainActivity.onCreate()` 里（targetSdk 36 / Android 13+）直接 `requestPermissions(POST_NOTIFICATIONS, 2601)`，不再依赖网页里 `localStorage` 标记只申请一次；`onRequestPermissionsResult` 里重排提醒并回调页面（`window.zdPermResult`）。
+- **首页常驻提示**：没通知权限或通知类别 importance=0 时，时间轴/待办顶部固定显示一条提示 +「允许通知」「系统设置」按钮，不再只在设置深处才看得到。
+- **通知类别升级**：`zd_remind_v2`（importance 3）→ `zd_remind_v3`（`IMPORTANCE_HIGH`，声音 + 震动 + 锁屏公开 + 角标），创建时自动删除旧的 `zd_remind_v2`，避免旧类别被静音后新通知跟着一起哑掉。
+- **精确闹钟失败回退并留痕**：`setExactAndAllowWhileIdle` 抛异常时写 `exactFallback`，改用 `setAndAllowWhileIdle`，设置页明确写「可能晚几分钟」，不再静默失败。
+- **提醒自检（设置 → 提醒）**：一屏显示通知权限 / 通知类别及 importance / 精确闹钟 / 电池优化 / 自启动跳转 / 已排几条 / 下一条什么时候 / 因为时间已过没排上几条 / 日期无效几条 / 没弹出的原因 / 漏掉几条及原因，缺哪项一键跳系统设置。
+- **秒级真实链路测试**：`Reminder.testIn(seconds)` 走完整链路（`AlarmManager` → `ReminderReceiver` → `NotificationManager`），`EXTRA_TEST` 区分测试通知，返回 JSON（`ok`、`atText`、`exact`、`reason`、`code`），前端在 `#zdTestOut` 直接展示；设置里给了「5 秒后」「30 秒后」两个按钮。
+- **修好启动提示被顶掉**：1.5.9 的 `if(!state.introSeen){...}else if(justUpgraded){...}` 让升级用户只看到「这次更新了什么」、看不到使用介绍。现在用 `queueSheet()` 排队：更新弹窗关掉后紧跟「欢迎用智档 3 条要点」，两个都出现。
+- **保留 1.5.9 全部改动**：应用内自更新（下载 + SHA-256 校验 + 拉起安装）、系统精确闹钟、每条单独设提醒时间；也保留 1.5.8 的启动要点、更新记录、回望月份行可点、简历正文提炼 + 单条复制。
+- **签名**：apksigner 官方流程（zipalign → `--v1-signing-enabled` / `--v2` / `--v3`），证书 SHA-256 `c3163d45ffaf6985d91417e859fbc19b8793614b09ea2ef6907cede6a9d68a58`，与 1.5.7 / 1.5.8 / 1.5.9 同一张 debug 证书，可直接覆盖安装；包名 `com.zhidang.app`，minSdk 24，targetSdk 36。负向自检：篡改 `classes.dex` 一个字节后 `apksigner verify` 报 `DOES NOT VERIFY`。
+- **安装包**：`zhidang-1.6.0-vc18.apk`（215,035 字节）
+  SHA-256：`71a9a617b66bda2fcd7ac062ce3071d89aaa886a31e835d2ce806e7ac87405c3`
+
 ## v1.5.9（versionCode 17）· 2026-12-22
 
 - **应用内直接更新（自更新）**：打开智档或「设置 → 检查更新」时静默读取 `version.json`（`latestVersionCode`、`versionName`、`changelog`、`apkUrl`、`mirrors`、`size`、`sha256`、`fileName`）；有新版本弹「发现新版本 vX」+ 更新说明 +「立即更新」。点「立即更新」由原生在应用内下载 APK 到私有目录（通知栏进度、分块下载、超时与多镜像回退），校验 SHA-256 与字节数后通过自有 ContentProvider + `ACTION_VIEW(application/vnd.android.package-archive)` + `FLAG_GRANT_READ_URI_PERMISSION` 拉起系统安装；未开「安装未知应用」时给出说明与一键跳设置，返回后自动继续。失败给出可读原因与「重试」/「改用浏览器下载」；检查失败静默不打扰。覆盖安装，签名不变，本地数据保留。
