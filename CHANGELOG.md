@@ -1,5 +1,20 @@
 # 更新记录
 
+## v1.6.1（versionCode 19）· 2026-12-22
+
+- **定位到「23:00 没响」的确定性缺陷**：`Reminder` 排程时对时间的判断是「`at <= now` 就丢弃」——她设 12月22日 23:00、按「改这个时间」的那一刻如果已经是 23:00 或更晚（同一分钟、哪怕只差 1 秒），这条就被直接丢掉：`skippedPast++`、`plan` 里不出现，而详情页仍显示「已单独设：12月22日 23:00」。系统闹钟根本不会响，用户侧看到的正是「设了但没收到」。
+- **修掉时间边界**：新增 `GRACE_MS = 180000`。`at` 落在 `[now-3min, now]` 时不再丢弃，而是排到 `now+2s`（自定义提醒）/ `now+2.5s`（默认日期提醒）立刻补发一条，并标 `late`；只有早于 3 分钟才 `skippedPast`，同时在 `plan` 里给每条写「时间已经过去，不会响」。前端保存时也放行 3 分钟内的过去时间，超过则提示换未来时间。
+- **每条子提醒有回执**：`plan.list` 逐条给 `{id,title,at,text,kind,why}`，详情页显示「✓ 系统里已排上：…（已排，到点弹）」；没排上直接显示原因；已经过去的时间显示红字「这个时间已经过去，不会再响（到点时没能发出去，系统不会补）」并给「改成 5 分钟后」一键改期。
+- **通知类别自动更替**：`CHAN_CANDIDATES = {zd_remind_v3, v4, v5}`，`ensureChannel()` 发现当前类别 `importance == 0` 就建下一个候选并切换，`chanNote` 记下原因。安卓「类别被关后应用无法改回」的限制被绕开，不需要用户去系统设置里翻。
+- **「立刻发给我」**：`testNow(Context)` 不经过 `AlarmManager`，直接 `NotificationManager.notify`，返回 JSON（`ok`/`code`/`reason`）。与「5 秒后」「30 秒后」组成三分法：立刻不弹 → 权限/类别；5 秒不弹而立刻能弹 → 闹钟或后台限制；5 秒能弹而 23:00 不弹 → 精确闹钟/深睡/进程被杀。
+- **没发出去的提醒有兜底**：`post()` 因权限、总开关或类别被拦时，除了记日志，还把 `{title,text,at}` 写进 `alerts`（最多 10 条）；`MainActivity.onResume` 用原生 `AlertDialog` 列出这几条并给「去允许通知」，完全不依赖通知权限。
+- **原生日志环**：`logEvent/logs/clearLogs`（`prefs: log`，最近 50 条），记录「收到网页同步」「已排精确/近似闹钟 code=… at=…」「闹钟广播到了」「排程失败」「精确被拒回退」；设置 → 提醒 最下面「应用里的原始记录」原样展示，可清空。
+- **回到应用再问一次权限**：`onResume` 里 `ensureChannel` + `reschedule`，若仍未授权且本进程没问过，再 `requestPermissions(POST_NOTIFICATIONS, 2601)` 一次。
+- **不改动既有功能**：1.5.8 / 1.5.9 / 1.6.0 的自更新、精确闹钟、单独提醒、提醒自检、启动排队提示全部保留；`AndroidManifest.xml` 与 1.6.0 完全相同（包名 `com.zhidang.app`、minSdk 24、targetSdk 36、同一 receiver 与权限）。
+- **签名**：`zipalign -p -f 4` → `apksigner sign --min-sdk-version 24 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true`，证书 SHA-256 `c3163d45ffaf6985d91417e859fbc19b8793614b09ea2ef6907cede6a9d68a58`（与 1.0 起同一张 debug 证书，可直接覆盖安装）。负向自检：篡改 `classes.dex` 一个字节后 `apksigner verify` 报 `DOES NOT VERIFY`。
+- **安装包**：`zhidang-1.6.1-vc19.apk`（223,227 字节）
+  SHA-256：`2edabe13bfaa286a56c2b6e41e19b2f249131c899780f7691b2b8df55f30520d`
+
 ## v1.6.0（versionCode 18）· 2026-12-22
 
 - **修好「到点不弹」的真实原因**：1.5.9 里发通知前会先查权限，但**查不到就直接 return，只写一行日志**——通知权限没拿到、或通知类别被关掉时，闹钟照样响、通知被系统丢掉，用户侧就是「什么都没发生」，也看不到任何提示。现在每一步的结果都写进 `zd_reminder` 的 `plan` 与 `missed`，由 `NotifyBridge.status()` 读给设置页显示，失败不再沉默。
