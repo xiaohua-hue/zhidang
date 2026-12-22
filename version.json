@@ -1,22 +1,23 @@
 {
-  "latestVersionCode": 17,
-  "versionCode": 17,
-  "versionName": "v1.5.9",
+  "latestVersionCode": 18,
+  "versionCode": 18,
+  "versionName": "v1.6.0",
   "releasedAt": "2026-12-22",
-  "size": 210939,
-  "sha256": "72b291e4bc901d620f2cf5c1297ae3676e513c07014aa83b04db59e2fb4d4001",
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-1.5.9-vc17.apk",
+  "size": 215035,
+  "sha256": "71a9a617b66bda2fcd7ac062ce3071d89aaa886a31e835d2ce806e7ac87405c3",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-1.6.0-vc18.apk",
   "downloadUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-latest.apk",
   "mirrors": [
-    "https://ghproxy.net/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-1.5.9-vc17.apk",
+    "https://ghproxy.net/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-1.6.0-vc18.apk",
     "https://ghproxy.net/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-latest.apk",
     "https://gh-proxy.com/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-latest.apk"
   ],
-  "fileName": "zhidang-1.5.9-vc17.apk",
+  "fileName": "zhidang-1.6.0-vc18.apk",
   "pageUrl": "https://creative-cendol-662ebd.netlify.app/download.html",
   "changelog": [
-    "应用内直接更新：打开智档发现新版会弹「发现新版本 v1.5.9」，点「立即更新」就在应用里下载、校验 SHA-256，然后直接弹出系统安装界面；覆盖安装，签名不变，本地记录都在。不用再找链接、不用跳浏览器。",
-    "提醒更准时：到点由系统闹钟直接弹通知，不用先打开智档；手机重启、改时间后会自动重新排好；设置里加了「通知不弹怎么办」的 vivo 逐步说明和一键跳系统设置。",
-    "每条可以单独设提醒时间：待办和经历都能单独定一个日期+时分，到点发通知（不再按默认时间）；也能一键清除回到统一默认时间；列表里会显示每条自己的提醒时间。"
+    "修好「到点不弹」：以前没拿到通知权限、或者把通知类别关掉时，智档只是悄悄跳过、什么都不说；现在设置 → 提醒 → 提醒自检 会把通知权限 / 通知类别 / 精确闹钟 / 电池优化 / 已排几条 / 下一条什么时候 / 漏掉几条全列出来，缺哪项一键跳转。",
+    "启动就把通知权限问清楚：Android 13 起打开智档会直接弹系统权限框；没允许的话首页顶部常驻一条提醒，点一下就跳系统设置。通知类别升级为高优先级（横幅 + 声音 + 震动），锁屏也能弹。",
+    "新增秒级测试：设置 → 提醒 → 提醒自检 里点「5 秒后」或「30 秒后」，真的走一遍系统闹钟 → 通知的完整链路，结果直接显示在页面上，弹不出来就当场告诉你卡在哪一环。",
+    "修好启动提示被顶掉：升级后先弹「这次更新了什么」，关掉后紧跟「使用介绍 3 条要点」，两个都会出现。"
   ]
 }
