@@ -1,26 +1,24 @@
 {
-  "latestVersionCode": 19,
-  "versionCode": 19,
-  "versionName": "v1.6.1",
-  "releasedAt": "2026-12-22",
-  "size": 223227,
-  "sha256": "2edabe13bfaa286a56c2b6e41e19b2f249131c899780f7691b2b8df55f30520d",
-  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-1.6.1-vc19.apk",
+  "latestVersionCode": 20,
+  "versionCode": 20,
+  "versionName": "v1.6.2",
+  "releasedAt": "2026-12-23",
+  "size": 227323,
+  "sha256": "28ebb4b4c08c591e4a51628c1c73d15a1047355ea7e0d218fa51e55de575bb1e",
+  "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-1.6.2-vc20.apk",
   "downloadUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-latest.apk",
   "mirrors": [
-    "https://ghproxy.net/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-1.6.1-vc19.apk",
+    "https://ghproxy.net/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-1.6.2-vc20.apk",
     "https://ghproxy.net/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-latest.apk",
     "https://gh-proxy.com/https://raw.githubusercontent.com/xiaohua-hue/zhidang/main/zhidang-latest.apk"
   ],
-  "fileName": "zhidang-1.6.1-vc19.apk",
+  "fileName": "zhidang-1.6.2-vc20.apk",
   "pageUrl": "https://creative-cendol-662ebd.netlify.app/download.html",
   "changelog": [
-    "找到「23:00 没响」的确定性问题：设的时间已经过了当前时刻（同一分钟、哪怕只过 1 秒）时，旧版把它当过期直接丢掉，界面上却还写着「已单独设」。现在过去 3 分钟内会立刻补发一条；超过 3 分钟就在那条详情里直接写「这个时间已经过去，不会再响（到点时没能发出去，系统不会补）」。",
-    "每条单独提醒有回执了：打开那条待办/经历，会显示「✓ 系统里已排上：12-22 23:00（已排，到点弹）」；没排上就写原因，不用再猜。",
-    "通知类别被关掉时自动换新类别（zd_remind_v3 → v4 → v5），绕过安卓「类别关了就改不回来」的限制。",
-    "新增「立刻发给我」：不走闹钟直接发，和「5 秒后」「30 秒后」一起用，一次分清是权限/类别问题还是闹钟问题。",
-    "到点被系统拦住的提醒，回到智档会弹原生窗口列出是哪几条、什么原因，不再依赖通知权限。",
-    "新增「应用里的原始记录」：排程、到点、被拦原因按时间记下来（最近 50 条），在 设置 → 提醒 最下面能看也能清空。",
-    "回到应用时若还没允许通知会再问一次（之前拒绝过也能再给一次机会）。"
+    "修好选照片点「完成」整个应用退出的问题：1.6.1 外壳里接收选图结果和转存分享图片这两段代码损坏（一调用就抛异常），现在重写；无论选到、取消还是没选，都会正常回到页面，不再退出",
+    "修好经历/待办详情里「加图」「删图」不生效、还跳到别的页面的问题",
+    "按钮改名为「从相册选图」并写明：手机不支持把图片直接粘贴进输入框；剪贴板里复制的是图片时，点「粘贴导入」可直接收进收件箱",
+    "补上选图/粘贴诊断日志：设置 → 提醒最下面「应用里的原始记录」能看到每一步",
+    "页面内核万一异常退出会自动重新载入，不再带着整个应用退出"
   ]
 }
